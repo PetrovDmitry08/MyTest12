@@ -482,3 +482,16 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Frontend
+src/MyTest12.Client/node_modules/
+src/MyTest12.Client/*.local
+
+# Built frontend in backend
+src/MyTest12.Server/wwwroot/
+!src/MyTest12.Server/wwwroot/.gitkeep
+
+# Environment variables
+.env
+.env.local
+.env.*.local

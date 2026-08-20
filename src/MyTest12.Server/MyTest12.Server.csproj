@@ -6,4 +6,41 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <FrontendDir>$(MSBuildProjectDirectory)\..\MyTest12.Client</FrontendDir>
+    <FrontendOutputDir>$(MSBuildProjectDirectory)\wwwroot</FrontendOutputDir>
+  </PropertyGroup>
+
+  <!-- ⭐ TARGET ДЛЯ СБОРКИ (РАБОТАЕТ ВСЕГДА) -->
+  <Target Name="BuildFrontend" BeforeTargets="Build">
+    <Message Importance="high" Text="Building React frontend..." />
+    <Message Importance="high" Text="Frontend directory: $(FrontendDir)" />
+
+    <!-- Устанавливаем зависимости, если нет node_modules -->
+    <Exec
+      Command="npm install"
+      WorkingDirectory="$(FrontendDir)"
+      Condition="!Exists('$(FrontendDir)\node_modules')" />
+
+    <!-- Собираем фронтенд -->
+    <Exec
+      Command="npm run build"
+      WorkingDirectory="$(FrontendDir)" />
+
+    <Message Importance="high" Text="React frontend build completed!" />
+  </Target>
+
+  <!-- ⭐ ДЛЯ РАЗРАБОТКИ - СБОРКА ПРИ ЗАПУСКЕ -->
+  <Target Name="BuildFrontendDev" BeforeTargets="Run" Condition="'$(Configuration)' == 'Debug'">
+    <Message Importance="high" Text="Building React frontend for development..." />
+    <Exec Command="npm install" WorkingDirectory="$(FrontendDir)" />
+    <Exec Command="npm run build" WorkingDirectory="$(FrontendDir)" />
+  </Target>
+
+  <!-- ⭐ ОЧИСТКА WWWROOT ПРИ ОЧИСТКЕ ПРОЕКТА -->
+  <Target Name="CleanFrontend" AfterTargets="Clean">
+    <Message Importance="high" Text="Cleaning wwwroot..." />
+    <RemoveDir Directories="$(FrontendOutputDir)" Condition="Exists('$(FrontendOutputDir)')" />
+  </Target>
+
 </Project>

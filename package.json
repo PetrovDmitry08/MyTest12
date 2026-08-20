@@ -1,0 +1,27 @@
+{
+  "name": "mytest12",
+  "version": "1.0.0",
+  "description": "MyTest12",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names \"BACKEND,FRONTEND,OPEN\" --prefix-colors \"blue,green,yellow\" --kill-others-on-fail \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:open\"",
+    "dev:backend": "dotnet watch run --project src/MyTest12.Server/MyTest12.Server.csproj --urls https://localhost:7035;http://localhost:5165",
+    "dev:frontend": "npm run dev --prefix src/MyTest12.Client",
+    "dev:open": "wait-on http://localhost:5165 && wait-on http://localhost:5173 && start chrome http://localhost:5173",
+    "kill:ports": "kill-port 7035 5165 5173",
+	"dev:reset": "npm run kill:ports && npm run dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:backend": "dotnet build src/MyTest12.Server/MyTest12.Server.csproj -c Release",
+    "build:frontend": "npm run build --prefix src/MyTest12.Client",
+    "test": "dotnet test src/MyTest12.Server/MyTest12.Server.csproj",
+    "test:frontend": "npm run test --prefix src/MyTest12.Client",
+    "clean": "dotnet clean && rm -rf src/MyTest12.Server/wwwroot",
+    "install:all": "npm install && npm install --prefix src/MyTest12.Client",
+    "publish": "dotnet publish src/MyTest12.Server/MyTest12.Server.csproj -c Release -o ./publish"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.4",
+    "kill-port": "^2.0.1",
+    "wait-on": "^9.1.0"
+  }
+}
